@@ -1,62 +1,130 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blox Fruits Values</title>
 <style>
-body{background:#0b0e14;color:#fff;font-family:Arial;padding:20px;text-align:center}
-h1{color:#a78bfa} h1 span{color:#facc15}
-input,select{padding:12px;border-radius:10px;border:1px solid #333;background:#151a26;color:#fff;margin:5px;width:90%;max-width:300px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:20px}
-.card{background:#151a26;border:1px solid #333;border-radius:14px;padding:14px}
-.icon{width:70px;height:70px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:#fff}
-.val{color:#4ade80;font-weight:bold;font-size:20px}
-.trade{background:#151a26;border:1px solid #a78bfa;border-radius:16px;padding:15px;margin:20px auto;max-width:700px}
-.trade select,.trade input{width:45%}
-button{padding:10px 15px;background:#a78bfa;color:#000;border:none;border-radius:10px;font-weight:bold;margin:5px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0d0d1a;color:#fff;padding:15px}
+h1{text-align:center;color:#00e676;font-size:38px;line-height:1.1}
+h1 span{font-size:38px}
+.sub{text-align:center;color:#fff;margin:12px 0 18px;line-height:1.4;font-size:16px}
+.search{width:100%;padding:14px;border-radius:12px;border:none;outline:none;font-size:16px;margin-bottom:15px;background:#fff;color:#000}
+table{width:100%;border-collapse:collapse;background:#1a1a2e;border-radius:14px;overflow:hidden}
+th{background:#00e676;color:#000;padding:12px 8px;font-size:16px;text-align:left}
+td{padding:12px 8px;border-bottom:1px solid #2a2a3f;font-size:16px}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+.calc{background:#1a1a2e;border-radius:18px;padding:20px;margin-top:25px;text-align:center}
+.calc h2{color:#00e676;font-size:30px;line-height:1.1;margin-bottom:18px}
+.calc h3{font-weight:normal;margin:15px 0 10px;font-size:18px}
+.calc select{width:100%;padding:14px;border-radius:12px;border:none;font-size:16px;margin-bottom:10px;background:#fff;color:#000;appearance:none}
+.calc button{background:#00e676;color:#000;border:none;padding:15px 30px;border-radius:14px;font-size:20px;font-weight:bold;margin-top:10px;cursor:pointer;width:100%}
+#res{font-size:26px;font-weight:bold;margin-top:18px;line-height:1.3;word-break:break-word}
+.win{color:#00e676}.lose{color:#ff3b3b}.draw{color:#facc15}
+footer{text-align:center;margin:20px 0 10px;font-size:14px;line-height:1.4}
 </style>
 </head>
 <body>
-<h1>BLOX FRUITS <span>VALUES</span></h1>
-<p>45 Frutti - Valori Aggiornati</p>
-<div class="trade">
-<h2>TRADE CALCULATOR</h2>
-<p>TU OFFRI</p>
-<select id="a"></select><input id="aq" type="number" value="1">
-<p>LUI OFFRE</p>
-<select id="b"></select><input id="bq" type="number" value="1">
-<br><button onclick="calc()">CALCOLA</button>
-<h3 id="res">Scegli i frutti</h3>
+
+<h1>🍇 BLOX FRUITS<br>VALUES</h1>
+<p class="sub">Aggiornato: 22 Dicembre 2026 - by superbryan130420-sys<br>Perm = Fisico x8</p>
+
+<input class="search" id="search" placeholder="Cerca frutto... Es: Venom" oninput="show()">
+
+<table>
+<thead><tr><th>Frutto</th><th>Valore</th><th>Perm</th><th>Demand</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+
+<div class="calc">
+<h2>🧮 CALCOLATRICE<br>TRADE</h2>
+<h3>LA TUA OFFERTA:</h3>
+<select id="a1"></select>
+<select id="a2"></select>
+<h3>OFFERTA DELL'ALTRO:</h3>
+<select id="b1"></select>
+<select id="b2"></select>
+<button onclick="calc()">CALCOLA W / L</button>
+<div id="res"></div>
 </div>
-<input id="search" placeholder="Cerca frutto..." oninput="show()">
-<div class="grid" id="grid"></div>
+
+<p style="text-align:center;margin-top:15px">Valori community by superbryan130420-sys, non ufficiali.</p>
+
 <script>
 var fruits=[
-["Rocket",5000,"#ef4444","R"],["Spin",7500,"#f97316","S"],["Blade",50000,"#94a3b8","B"],["Spring",60000,"#22c55e","S"],["Bomb",80000,"#dc2626","B"],["Smoke",100000,"#64748b","S"],["Spike",180000,"#16a34a","S"],["Flame",250000,"#f97316","F"],["Dark",400000,"#1e293b","D"],["Sand",420000,"#eab308","S"],["Ice",550000,"#38bdf8","I"],["Rubber",750000,"#a16207","R"],["Eagle",800000,"#facc15","E"],["Ghost",800000,"#a5b4fc","G"],["Light",1000000,"#fde047","L"],["Diamond",1000000,"#67e8f9","D"],["Quake",1000000,"#78716c","Q"],["Magma",1200000,"#ea580c","M"],["Love",1500000,"#f472b6","L"],["Spider",1500000,"#7c3aed","S"],["Creation",2000000,"#84cc16","C"],["Sound",2500000,"#06b6d4","S"],["Phoenix",2750000,"#f59e0b","P"],["Blizzard",5000000,"#bae6fd","B"],["Shadow",6500000,"#312e81","S"],["Pain",10000000,"#be123c","P"],["Mammoth",10000000,"#92400e","M"],["Gravity",10000000,"#4c1d95","G"],["Buddha",11000000,"#fde68a","B"],["Portal",11000000,"#2563eb","P"],["Spirit",12000000,"#c084fc","S"],["Lightning",20000000,"#facc15","L"],["T-Rex",20000000,"#16a34a","T"],["Dough",30000000,"#fda4af","D"],["Gas",60000000,"#a855f7","G"],["Yeti",70000000,"#e0f2fe","Y"],["Tiger",80000000,"#fb923c","T"],["Control",90000000,"#4ade80","C"],["Venom",200000000,"#a3e635","V"],["Magnet",340000000,"#ef4444","M"],["Kitsune",510000000,"#f97316","K"],["East Dragon",2550000000,"#dc2626","D"],["West Dragon",3540000000,"#7f1d1d","D"]
+["West Dragon",3540000000,8],
+["East Dragon",2550000000,8],
+["Kitsune",510000000,9],
+["Magnet",340000000,8],
+["Venom",200000000,7],
+["Control",90000000,7],
+["Tiger",80000000,6],
+["Yeti",70000000,6],
+["Gas",60000000,10],
+["Dough",30000000,10],
+["Lightning",20000000,7],
+["T-Rex",20000000,6],
+["Spirit",12000000,7],
+["Buddha",11000000,10],
+["Portal",11000000,10],
+["Mammoth",10000000,6],
+["Gravity",10000000,6],
+["Pain",10000000,5],
+["Shadow",6500000,8],
+["Blizzard",5000000,5],
+["Phoenix",2750000,3],
+["Sound",2500000,5],
+["Creation",2000000,4],
+["Love",1500000,5],
+["Spider",1500000,4],
+["Magma",1200000,5],
+["Light",1000000,4],
+["Diamond",1000000,3],
+["Quake",1000000,3],
+["Eagle",800000,4],
+["Ghost",800000,4],
+["Rubber",750000,3],
+["Ice",550000,4],
+["Sand",420000,3],
+["Dark",400000,3],
+["Flame",250000,3],
+["Spike",180000,2],
+["Smoke",100000,2],
+["Bomb",80000,2],
+["Spring",60000,1],
+["Blade",50000,1],
+["Spin",7500,1],
+["Rocket",5000,1]
 ];
-function fmt(n){if(n>=1000000000)return (n/1000000000)+"B";if(n>=1000000)return (n/1000000)+"M";if(n>=1000)return (n/1000)+"k";return n}
+function fmt(n){if(n>=1000000000)return (n/1000000000).toFixed(2).replace(".00","")+"B";if(n>=1000000)return (n/1000000).toFixed(2).replace(".00","")+"M";if(n>=1000)return (n/1000).toFixed(1).replace(".0","")+"K";return n}
 function show(){
 var q=document.getElementById("search").value.toLowerCase();
 var h="";
 for(var i=0;i<fruits.length;i++){
 if(fruits[i][0].toLowerCase().indexOf(q)>-1){
-h+='<div class="card"><div class="icon" style="background:'+fruits[i][2]+'">'+fruits[i][3]+'</div><h3>'+fruits[i][0]+'</h3><div class="val">'+fmt(fruits[i][1])+'</div></div>';
+h+="<tr><td>"+fruits[i][0]+"</td><td>"+fmt(fruits[i][1])+"</td><td>"+fmt(fruits[i][1]*8)+"</td><td>"+fruits[i][2]+"/10</td></tr>";
 }
 }
-document.getElementById("grid").innerHTML=h;
+document.getElementById("tbody").innerHTML=h;
 }
 show();
-var opt="";
-for(var i=0;i<fruits.length;i++){opt+='<option value="'+fruits[i][1]+'">'+fruits[i][0]+' - '+fmt(fruits[i][1])+'</option>'}
-document.getElementById("a").innerHTML=opt;
-document.getElementById("b").innerHTML=opt;
+function fill(id,def){
+var s=document.getElementById(id);
+s.innerHTML='<option value="0">Nessuno</option>';
+for(var i=0;i<fruits.length;i++){s.innerHTML+='<option value="'+fruits[i][1]+'">'+fruits[i][0]+' - '+fmt(fruits[i][1])+'</option>'}
+s.value=def;
+}
+fill("a1",510000000); fill("a2",3540000000);
+fill("b1",510000000); fill("b2",340000000);
 function calc(){
-var a=document.getElementById("a").value*document.getElementById("aq").value;
-var b=document.getElementById("b").value*document.getElementById("bq").value;
-if(a>b)document.getElementById("res").innerHTML="TU VINCI di "+fmt(a-b);
-else if(b>a)document.getElementById("res").innerHTML="LUI VINCE di "+fmt(b-a);
-else document.getElementById("res").innerHTML="TRADE EQUO";
+var a=parseInt(document.getElementById("a1").value)+parseInt(document.getElementById("a2").value);
+var b=parseInt(document.getElementById("b1").value)+parseInt(document.getElementById("b2").value);
+var r=document.getElementById("res");
+if(a===0&&b===0){r.innerHTML="Scegli i frutti";return}
+if(a>b){r.innerHTML='<span class="win">✅ W - VINCI! Tu:<br>'+a+' / Lui:<br>'+b+'</span>'}
+else if(b>a){r.innerHTML='<span class="lose">❌ L - PERDI! Tu:<br>'+a+' / Lui:<br>'+b+'</span>'}
+else{r.innerHTML='<span class="draw">⚖️ TRADE EQUO<br>'+a+' / '+b+'</span>'}
 }
 </script>
 </body>
