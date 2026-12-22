@@ -10,6 +10,7 @@ h1{color:#a78bfa} h1 span{color:#facc15}
 input,select{padding:12px;border-radius:10px;border:1px solid #333;background:#151a26;color:#fff;margin:5px;width:90%;max-width:300px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:20px}
 .card{background:#151a26;border:1px solid #333;border-radius:14px;padding:14px}
+.card img{width:90px;height:90px;object-fit:contain}
 .val{color:#4ade80;font-weight:bold;font-size:20px}
 .trade{background:#151a26;border:1px solid #a78bfa;border-radius:16px;padding:15px;margin:20px auto;max-width:700px}
 .trade select,.trade input{width:45%}
@@ -35,15 +36,58 @@ button{padding:10px 15px;background:#a78bfa;color:#000;border:none;border-radius
 
 <script>
 var fruits=[
-["Rocket",5000],["Spin",7500],["Blade",50000],["Spring",60000],["Bomb",80000],["Smoke",100000],["Spike",180000],["Flame",250000],["Dark",400000],["Sand",420000],["Ice",550000],["Rubber",750000],["Eagle",800000],["Ghost",800000],["Light",1000000],["Diamond",1000000],["Quake",1000000],["Magma",1200000],["Love",1500000],["Spider",1500000],["Creation",2000000],["Sound",2500000],["Phoenix",2750000],["Blizzard",5000000],["Shadow",6500000],["Pain",10000000],["Mammoth",10000000],["Gravity",10000000],["Buddha",11000000],["Portal",11000000],["Spirit",12000000],["Lightning",20000000],["T-Rex",20000000],["Dough",30000000],["Gas",60000000],["Yeti",70000000],["Tiger",80000000],["Control",90000000],["Venom",200000000],["Magnet",340000000],["Kitsune",510000000],["East Dragon",2550000000],["West Dragon",3540000000]
+["Rocket",5000,"Rocket_Fruit.png"],
+["Spin",7500,"Spin_Fruit.png"],
+["Blade",50000,"Blade_Fruit.png"],
+["Spring",60000,"Spring_Fruit.png"],
+["Bomb",80000,"Bomb_Fruit.png"],
+["Smoke",100000,"Smoke_Fruit.png"],
+["Spike",180000,"Spike_Fruit.png"],
+["Flame",250000,"Flame_Fruit.png"],
+["Dark",400000,"Dark_Fruit.png"],
+["Sand",420000,"Sand_Fruit.png"],
+["Ice",550000,"Ice_Fruit.png"],
+["Rubber",750000,"Rubber_Fruit.png"],
+["Eagle",800000,"Eagle_Fruit.png"],
+["Ghost",800000,"Ghost_Fruit.png"],
+["Light",1000000,"Light_Fruit.png"],
+["Diamond",1000000,"Diamond_Fruit.png"],
+["Quake",1000000,"Quake_Fruit.png"],
+["Magma",1200000,"Magma_Fruit.png"],
+["Love",1500000,"Love_Fruit.png"],
+["Spider",1500000,"Spider_Fruit.png"],
+["Creation",2000000,"Creation_Fruit.png"],
+["Sound",2500000,"Sound_Fruit.png"],
+["Phoenix",2750000,"Phoenix_Fruit.png"],
+["Blizzard",5000000,"Blizzard_Fruit.png"],
+["Shadow",6500000,"Shadow_Fruit.png"],
+["Pain",10000000,"Pain_Fruit.png"],
+["Mammoth",10000000,"Mammoth_Fruit.png"],
+["Gravity",10000000,"Gravity_Fruit.png"],
+["Buddha",11000000,"Buddha_Fruit.png"],
+["Portal",11000000,"Portal_Fruit.png"],
+["Spirit",12000000,"Spirit_Fruit.png"],
+["Lightning",20000000,"Lightning_Fruit.png"],
+["T-Rex",20000000,"T-Rex_Fruit.png"],
+["Dough",30000000,"Dough_Fruit.png"],
+["Gas",60000000,"Gas_Fruit.png"],
+["Yeti",70000000,"Yeti_Fruit.png"],
+["Tiger",80000000,"Tiger_Fruit.png"],
+["Control",90000000,"Control_Fruit.png"],
+["Venom",200000000,"Venom_Fruit.png"],
+["Magnet",340000000,"Magnet_Fruit.png"],
+["Kitsune",510000000,"Kitsune_Fruit.png"],
+["East Dragon",2550000000,"Dragon_Fruit.png"],
+["West Dragon",3540000000,"Dragon_Fruit.png"]
 ];
 function fmt(n){if(n>=1000000000)return (n/1000000000)+"B";if(n>=1000000)return (n/1000000)+"M";if(n>=1000)return (n/1000)+"k";return n}
+function img(f){return "https://blox-fruits.fandom.com/wiki/Special:FilePath/"+f+"?width=200"}
 function show(){
 var q=document.getElementById("search").value.toLowerCase();
 var h="";
 for(var i=0;i<fruits.length;i++){
 if(fruits[i][0].toLowerCase().indexOf(q)>-1){
-h+='<div class="card"><h3>'+fruits[i][0]+'</h3><div class="val">'+fmt(fruits[i][1])+'</div></div>';
+h+='<div class="card"><img src="'+img(fruits[i][2])+'" onerror="this.style.display=\'none\'"><h3>'+fruits[i][0]+'</h3><div class="val">'+fmt(fruits[i][1])+'</div></div>';
 }
 }
 document.getElementById("grid").innerHTML=h;
