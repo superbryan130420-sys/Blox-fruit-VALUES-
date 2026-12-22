@@ -10,7 +10,7 @@ h1{color:#a78bfa} h1 span{color:#facc15}
 input,select{padding:12px;border-radius:10px;border:1px solid #333;background:#151a26;color:#fff;margin:5px;width:90%;max-width:300px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:20px}
 .card{background:#151a26;border:1px solid #333;border-radius:14px;padding:14px}
-.card img{width:90px;height:90px;object-fit:contain}
+.icon{width:70px;height:70px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:#fff}
 .val{color:#4ade80;font-weight:bold;font-size:20px}
 .trade{background:#151a26;border:1px solid #a78bfa;border-radius:16px;padding:15px;margin:20px auto;max-width:700px}
 .trade select,.trade input{width:45%}
@@ -20,7 +20,6 @@ button{padding:10px 15px;background:#a78bfa;color:#000;border:none;border-radius
 <body>
 <h1>BLOX FRUITS <span>VALUES</span></h1>
 <p>45 Frutti - Valori Aggiornati</p>
-
 <div class="trade">
 <h2>TRADE CALCULATOR</h2>
 <p>TU OFFRI</p>
@@ -30,64 +29,19 @@ button{padding:10px 15px;background:#a78bfa;color:#000;border:none;border-radius
 <br><button onclick="calc()">CALCOLA</button>
 <h3 id="res">Scegli i frutti</h3>
 </div>
-
 <input id="search" placeholder="Cerca frutto..." oninput="show()">
 <div class="grid" id="grid"></div>
-
 <script>
 var fruits=[
-["Rocket",5000,"Rocket_Fruit.png"],
-["Spin",7500,"Spin_Fruit.png"],
-["Blade",50000,"Blade_Fruit.png"],
-["Spring",60000,"Spring_Fruit.png"],
-["Bomb",80000,"Bomb_Fruit.png"],
-["Smoke",100000,"Smoke_Fruit.png"],
-["Spike",180000,"Spike_Fruit.png"],
-["Flame",250000,"Flame_Fruit.png"],
-["Dark",400000,"Dark_Fruit.png"],
-["Sand",420000,"Sand_Fruit.png"],
-["Ice",550000,"Ice_Fruit.png"],
-["Rubber",750000,"Rubber_Fruit.png"],
-["Eagle",800000,"Eagle_Fruit.png"],
-["Ghost",800000,"Ghost_Fruit.png"],
-["Light",1000000,"Light_Fruit.png"],
-["Diamond",1000000,"Diamond_Fruit.png"],
-["Quake",1000000,"Quake_Fruit.png"],
-["Magma",1200000,"Magma_Fruit.png"],
-["Love",1500000,"Love_Fruit.png"],
-["Spider",1500000,"Spider_Fruit.png"],
-["Creation",2000000,"Creation_Fruit.png"],
-["Sound",2500000,"Sound_Fruit.png"],
-["Phoenix",2750000,"Phoenix_Fruit.png"],
-["Blizzard",5000000,"Blizzard_Fruit.png"],
-["Shadow",6500000,"Shadow_Fruit.png"],
-["Pain",10000000,"Pain_Fruit.png"],
-["Mammoth",10000000,"Mammoth_Fruit.png"],
-["Gravity",10000000,"Gravity_Fruit.png"],
-["Buddha",11000000,"Buddha_Fruit.png"],
-["Portal",11000000,"Portal_Fruit.png"],
-["Spirit",12000000,"Spirit_Fruit.png"],
-["Lightning",20000000,"Lightning_Fruit.png"],
-["T-Rex",20000000,"T-Rex_Fruit.png"],
-["Dough",30000000,"Dough_Fruit.png"],
-["Gas",60000000,"Gas_Fruit.png"],
-["Yeti",70000000,"Yeti_Fruit.png"],
-["Tiger",80000000,"Tiger_Fruit.png"],
-["Control",90000000,"Control_Fruit.png"],
-["Venom",200000000,"Venom_Fruit.png"],
-["Magnet",340000000,"Magnet_Fruit.png"],
-["Kitsune",510000000,"Kitsune_Fruit.png"],
-["East Dragon",2550000000,"Dragon_Fruit.png"],
-["West Dragon",3540000000,"Dragon_Fruit.png"]
+["Rocket",5000,"#ef4444","R"],["Spin",7500,"#f97316","S"],["Blade",50000,"#94a3b8","B"],["Spring",60000,"#22c55e","S"],["Bomb",80000,"#dc2626","B"],["Smoke",100000,"#64748b","S"],["Spike",180000,"#16a34a","S"],["Flame",250000,"#f97316","F"],["Dark",400000,"#1e293b","D"],["Sand",420000,"#eab308","S"],["Ice",550000,"#38bdf8","I"],["Rubber",750000,"#a16207","R"],["Eagle",800000,"#facc15","E"],["Ghost",800000,"#a5b4fc","G"],["Light",1000000,"#fde047","L"],["Diamond",1000000,"#67e8f9","D"],["Quake",1000000,"#78716c","Q"],["Magma",1200000,"#ea580c","M"],["Love",1500000,"#f472b6","L"],["Spider",1500000,"#7c3aed","S"],["Creation",2000000,"#84cc16","C"],["Sound",2500000,"#06b6d4","S"],["Phoenix",2750000,"#f59e0b","P"],["Blizzard",5000000,"#bae6fd","B"],["Shadow",6500000,"#312e81","S"],["Pain",10000000,"#be123c","P"],["Mammoth",10000000,"#92400e","M"],["Gravity",10000000,"#4c1d95","G"],["Buddha",11000000,"#fde68a","B"],["Portal",11000000,"#2563eb","P"],["Spirit",12000000,"#c084fc","S"],["Lightning",20000000,"#facc15","L"],["T-Rex",20000000,"#16a34a","T"],["Dough",30000000,"#fda4af","D"],["Gas",60000000,"#a855f7","G"],["Yeti",70000000,"#e0f2fe","Y"],["Tiger",80000000,"#fb923c","T"],["Control",90000000,"#4ade80","C"],["Venom",200000000,"#a3e635","V"],["Magnet",340000000,"#ef4444","M"],["Kitsune",510000000,"#f97316","K"],["East Dragon",2550000000,"#dc2626","D"],["West Dragon",3540000000,"#7f1d1d","D"]
 ];
 function fmt(n){if(n>=1000000000)return (n/1000000000)+"B";if(n>=1000000)return (n/1000000)+"M";if(n>=1000)return (n/1000)+"k";return n}
-function img(f){return "https://blox-fruits.fandom.com/wiki/Special:FilePath/"+f+"?width=200"}
 function show(){
 var q=document.getElementById("search").value.toLowerCase();
 var h="";
 for(var i=0;i<fruits.length;i++){
 if(fruits[i][0].toLowerCase().indexOf(q)>-1){
-h+='<div class="card"><img src="'+img(fruits[i][2])+'" onerror="this.style.display=\'none\'"><h3>'+fruits[i][0]+'</h3><div class="val">'+fmt(fruits[i][1])+'</div></div>';
+h+='<div class="card"><div class="icon" style="background:'+fruits[i][2]+'">'+fruits[i][3]+'</div><h3>'+fruits[i][0]+'</h3><div class="val">'+fmt(fruits[i][1])+'</div></div>';
 }
 }
 document.getElementById("grid").innerHTML=h;
