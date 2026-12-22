@@ -1,43 +1,65 @@
 <!DOCTYPE html>
-<html lang="it">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blox Fruits Values</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0e14;color:#fff;padding:20px}
-header{text-align:center}
-h1{font-size:32px;color:#a78bfa} h1 span{color:#facc15}
-p.sub{color:#94a3b8;margin-top:6px}
-.controls{display:flex;gap:10px;max-width:900px;margin:20px auto;flex-wrap:wrap}
-input,select{flex:1;padding:12px;border-radius:10px;border:1px solid #2d3748;background:#151a26;color:#fff;outline:none;min-width:160px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;max-width:1100px;margin:20px auto}
-.card{background:#151a26;border:1px solid #2d3748;border-radius:16px;padding:16px;text-align:center;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#a78bfa}
-.card img{width:90px;height:90px;object-fit:contain;margin-bottom:8px}
-.card h2{font-size:19px}
-.value{font-size:22px;font-weight:bold;color:#4ade80;margin:6px 0}
-.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.common{background:#334155}.uncommon{background:#166534}.rare{background:#1d4ed8}.epic{background:#7e22ce}.legendary{background:#b45309}.mythical{background:#be123c}
-/* TRADE */
-.trade{background:#151a26;border:1px solid #a78bfa;border-radius:20px;max-width:1100px;margin:30px auto;padding:20px}
-.trade h2{text-align:center;margin-bottom:15px;color:#facc15}
-.trade-box{display:grid;grid-template-columns:1fr auto 1fr;gap:15px;align-items:start}
-@media(max-width:700px){.trade-box{grid-template-columns:1fr}}
-.side{background:#0b0e14;padding:15px;border-radius:14px}
-.side h3{text-align:center;margin-bottom:10px}
-.row{display:flex;gap:8px;margin-bottom:8px}
-.row select{flex:2}.row input{flex:1}
-.add-btn{width:100%;padding:10px;background:#2d3748;color:#fff;border:none;border-radius:10px;cursor:pointer}
-.total{text-align:center;font-size:22px;font-weight:bold;margin-top:12px;color:#4ade80}
-.vs{font-size:28px;font-weight:bold;align-self:center;text-align:center}
-#result{text-align:center;font-size:20px;font-weight:bold;margin-top:15px;padding:12px;border-radius:12px;background:#0b0e14}
-footer{text-align:center;color:#64748b;margin:20px;font-size:13px}
+body{background:#0b0e14;color:#fff;font-family:Arial;padding:20px;text-align:center}
+h1{color:#a78bfa} h1 span{color:#facc15}
+input,select{padding:12px;border-radius:10px;border:1px solid #333;background:#151a26;color:#fff;margin:5px;width:90%;max-width:300px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:20px}
+.card{background:#151a26;border:1px solid #333;border-radius:14px;padding:14px}
+.val{color:#4ade80;font-weight:bold;font-size:20px}
+.trade{background:#151a26;border:1px solid #a78bfa;border-radius:16px;padding:15px;margin:20px auto;max-width:700px}
+.trade select,.trade input{width:45%}
+button{padding:10px 15px;background:#a78bfa;color:#000;border:none;border-radius:10px;font-weight:bold;margin:5px}
 </style>
 </head>
 <body>
-
-<header>
 <h1>BLOX FRUITS <span>VALUES</span></h1>
-<p class="sub">45 Frutti • Calcolatore Trade
+<p>45 Frutti - Valori Aggiornati</p>
+
+<div class="trade">
+<h2>TRADE CALCULATOR</h2>
+<p>TU OFFRI</p>
+<select id="a"></select><input id="aq" type="number" value="1">
+<p>LUI OFFRE</p>
+<select id="b"></select><input id="bq" type="number" value="1">
+<br><button onclick="calc()">CALCOLA</button>
+<h3 id="res">Scegli i frutti</h3>
+</div>
+
+<input id="search" placeholder="Cerca frutto..." oninput="show()">
+<div class="grid" id="grid"></div>
+
+<script>
+var fruits=[
+["Rocket",5000],["Spin",7500],["Blade",50000],["Spring",60000],["Bomb",80000],["Smoke",100000],["Spike",180000],["Flame",250000],["Dark",400000],["Sand",420000],["Ice",550000],["Rubber",750000],["Eagle",800000],["Ghost",800000],["Light",1000000],["Diamond",1000000],["Quake",1000000],["Magma",1200000],["Love",1500000],["Spider",1500000],["Creation",2000000],["Sound",2500000],["Phoenix",2750000],["Blizzard",5000000],["Shadow",6500000],["Pain",10000000],["Mammoth",10000000],["Gravity",10000000],["Buddha",11000000],["Portal",11000000],["Spirit",12000000],["Lightning",20000000],["T-Rex",20000000],["Dough",30000000],["Gas",60000000],["Yeti",70000000],["Tiger",80000000],["Control",90000000],["Venom",200000000],["Magnet",340000000],["Kitsune",510000000],["East Dragon",2550000000],["West Dragon",3540000000]
+];
+function fmt(n){if(n>=1000000000)return (n/1000000000)+"B";if(n>=1000000)return (n/1000000)+"M";if(n>=1000)return (n/1000)+"k";return n}
+function show(){
+var q=document.getElementById("search").value.toLowerCase();
+var h="";
+for(var i=0;i<fruits.length;i++){
+if(fruits[i][0].toLowerCase().indexOf(q)>-1){
+h+='<div class="card"><h3>'+fruits[i][0]+'</h3><div class="val">'+fmt(fruits[i][1])+'</div></div>';
+}
+}
+document.getElementById("grid").innerHTML=h;
+}
+show();
+var opt="";
+for(var i=0;i<fruits.length;i++){opt+='<option value="'+fruits[i][1]+'">'+fruits[i][0]+' - '+fmt(fruits[i][1])+'</option>'}
+document.getElementById("a").innerHTML=opt;
+document.getElementById("b").innerHTML=opt;
+function calc(){
+var a=document.getElementById("a").value*document.getElementById("aq").value;
+var b=document.getElementById("b").value*document.getElementById("bq").value;
+if(a>b)document.getElementById("res").innerHTML="TU VINCI di "+fmt(a-b);
+else if(b>a)document.getElementById("res").innerHTML="LUI VINCE di "+fmt(b-a);
+else document.getElementById("res").innerHTML="TRADE EQUO";
+}
+</script>
+</body>
+</html>
