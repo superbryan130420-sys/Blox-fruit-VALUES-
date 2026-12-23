@@ -25,25 +25,25 @@ td:nth-child(2),td:nth-child(3){white-space:nowrap}
 </head>
 <body>
 
-<h1>🍇 BLOX FRUITS<br>VALUES</h1>
+<h1>🍇 BLOX FRUIT<br>VALUES</h1>
 <p class="sub">Aggiornato: 23 Dicembre 2026 - by superbryan130420-sys<br>Perm = Fisico x8</p>
 
-<input class="search" id="search" placeholder="Cerca frutto... Es: Venom" oninput="show()">
+<input class="search" id="search" placeholder="Search fruit... Es: Venom" oninput="show()">
 
 <table>
-<thead><tr><th>Frutto</th><th>Valore</th><th>Perm</th><th>Demand</th></tr></thead>
+<thead><tr><th>Fruit</th><th>Value</th><th>Perm</th><th>Demand</th></tr></thead>
 <tbody id="tbody"></tbody>
 </table>
 
 <div class="calc">
-<h2>🧮 CALCOLATRICE<br>TRADE</h2>
-<h3>LA TUA OFFERTA:</h3>
+<h2>🧮 TRADE<br>CALCULATOR</h2>
+<h3>YOUR OFFER:</h3>
 <select id="a1"></select>
 <select id="a2"></select>
-<h3>OFFERTA DELL'ALTRO:</h3>
+<h3>HIS OFFER:</h3>
 <select id="b1"></select>
 <select id="b2"></select>
-<button onclick="calc()">CALCOLA W / L</button>
+<button onclick="calc()">CALCULATE W / L</button>
 <div id="res"></div>
 </div>
 
@@ -51,11 +51,11 @@ td:nth-child(2),td:nth-child(3){white-space:nowrap}
 
 <script>
 var fruits=[
-["West Dragon",3540000000,8],
-["East Dragon",2550000000,8],
+["West Dragon",3540000000,9.5],
+["East Dragon",2550000000,8.5],
 ["Kitsune",510000000,9],
 ["Magnet",340000000,8],
-["Venom",200000000,7],
+["Venom",240000000,7],
 ["Control",90000000,7],
 ["Tiger",80000000,6],
 ["Yeti",70000000,6],
@@ -120,9 +120,9 @@ var a=parseInt(document.getElementById("a1").value)+parseInt(document.getElement
 var b=parseInt(document.getElementById("b1").value)+parseInt(document.getElementById("b2").value);
 var r=document.getElementById("res");
 if(a===0&&b===0){r.innerHTML="Scegli i frutti";return}
-if(a>b){r.innerHTML='<span class="lose">❌ L - PERDI! Tu dai:<br>'+a+' / Lui dà:<br>'+b+'</span>'}
-else if(b>a){r.innerHTML='<span class="win">✅ W - VINCI! Tu dai:<br>'+a+' / Lui dà:<br>'+b+'</span>'}
-else{r.innerHTML='<span class="draw">⚖️ TRADE EQUO<br>'+a+' / '+b+'</span>'}
+if(a>b){r.innerHTML='<span class="loose">❌ L - LOOSE! You give:<br>'+a+' / He give:<br>'+b+'</span>'}
+else if(b>a){r.innerHTML='<span class="win">✅ W - WIN! You give:<br>'+a+' / He give:<br>'+b+'</span>'}
+else{r.innerHTML='<span class="draw">⚖️ FAIR TRADE<br>'+a+' / '+b+'</span>'}
 }
 </script>
 </body>
